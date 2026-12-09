@@ -6,7 +6,7 @@ const {UserRouter} = require("./Routes/user.routes")
 
 
 app.use(express.json());
-app.use("/api/v1/users", UserRouter)
+app.use("/api/v1/users", UserRouter);
 
 
 

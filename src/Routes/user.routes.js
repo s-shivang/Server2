@@ -14,14 +14,14 @@ router.post("/create", async(req, res)=> {
        })
 
        if(!name || !userName || !emailId || !password )
-        return res.status(404).json({msg:"All fields are compulsary"});
+        return res.status(404).json({msg:"All fields are compulsory"});
 
 
        res.status(201).json({
           msg:"user created successfully",
           user
        })
-       
+
     } 
     catch (error) {
         res.status(400).json({

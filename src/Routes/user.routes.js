@@ -108,6 +108,28 @@ router.put("/update/:id", async(req, res)=>{
 });
 
 
+router.put("/update/", async(req, res)=>{
+    try {
+        const {name:currentName} = req.query;
+        const {name, userName, emailId, password} = req.body;
+        if(!name || !userName || !emailId || !password)
+            return res.status(400).json({msg:"All fields are rquired for update"});
+
+        const updateUser = await Users.findOneAndUpdate({name:currentName}, {name, userName, emailId, password}, {returnDocument:"after", runValidators:true});
+        if(!updatedUser)
+            return res.status(400).json({msg:"User not exist"});
+
+        res.status(200).json({
+            msg:"User data updated",
+            updateUser
+        })
+
+        
+    } catch (error) {
+        
+    }
+
+})
 
 
 

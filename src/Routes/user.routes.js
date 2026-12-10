@@ -10,9 +10,9 @@ router.post("/create", async(req, res)=> {
 
        
        if(!name || !userName || !emailId || !password )
-        return res.status(404).json({msg:"All fields are compulsory"});
+        return res.status(400).json({msg:"All fields are compulsory"});
 
-       const hashedPassword = await bcrypt.hash(password,10)
+       const hashedPassword = await bcrypt.hash(password,10);
 
        //console.log(password, hashedPassword)
 
@@ -60,7 +60,7 @@ router.get("/:id", async(req, res)=>{
         const {id} = req.params;
         const userdata = await Users.findById(id);
         res.status(200).json({
-            userData
+            userdata
         })    
     } 
     catch (error) {
@@ -101,8 +101,10 @@ router.put("/update/:id", async(req, res)=>{
 
     if(!name || !userName || !emailId || !password)
         return res.status(400).json({msg:"All fields are compulsary for update"});
+
+    const hashedPassword = await bcrypt.hash(password, 10);
     
-    const updatedUser = await Users.findByIdAndUpdate(id, {name, userName, emailId, password}, {returnDocument:"after", runValidators:true});
+    const updatedUser = await Users.findByIdAndUpdate(id, {name, userName, emailId, password:hashedPassword}, {returnDocument:"after", runValidators:true});
     
     if(!updatedUser)
         return res.status(404).json({msg:"User not found"});
@@ -126,10 +128,13 @@ router.put("/update/", async(req, res)=>{
     try {
         const {name:currentName} = req.query;
         const {name, userName, emailId, password} = req.body;
+
         if(!name || !userName || !emailId || !password)
             return res.status(400).json({msg:"All fields are rquired for update"});
 
-        const updateUser = await Users.findOneAndUpdate({name:currentName}, {name, userName, emailId, password}, {returnDocument:"after", runValidators:true});
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const updateUser = await Users.findOneAndUpdate({name:currentName}, {name, userName, emailId, password:hashedPassword}, {returnDocument:"after", runValidators:true});
         if(!updateUser)
             return res.status(404).json({msg:"User not exist"});
 
@@ -156,10 +161,11 @@ router.patch("/", async(req, res)=>{
     if(name !== undefined) updates.name = name;
     if(userName !== undefined) updates.userName = userName;
     if(emailId !== undefined) updates.emailId = emailId;
-    if(password !== undefined) updates.password = password;
+    if(password !== undefined) updates.password = await bcrypt.hash(password,10);
 
     if(Object.keys(updates).length === 0)
         return res.status(400).json({msg:"Atleast one field is compulsory for the update"});
+
 
     const updateUser = await Users.findByIdAndUpdate(id, {$set:updates}, {returnDocument:"after", runValidators:true});
 

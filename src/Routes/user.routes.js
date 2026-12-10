@@ -52,8 +52,7 @@ router.get("/:id", async(req, res)=>{
     catch (error) {
         res.status(200).json({
             msg:error.message
-        })
-        
+        })    
     }
 });
 
@@ -80,6 +79,33 @@ router.get("/", async(req, res)=>{
 });
 
 
+router.put("/update/:id", async(req, res)=>{
+   try {
+    
+    const {id} = req.params;
+    const {name, userName, emailId, password} = req.body;
+
+    if(!name || !userName || !emailId || !password)
+        return res.status(400).json({msg:"All fields are compulsary for update"});
+    
+    const updatedUser = await Users.findByIdAndUpdate(id, {name, userName, emailId, password}, {returnDocument:"after", runValidators:true});
+    
+    if(!updatedUser)
+        return res.status(400).json({msg:"User not found"});
+
+    res.status(200).json({
+        msg:"User updated successfully",
+        updatedUser
+    });
+
+   }
+    catch (error) {
+        res.status(400).json({
+            msg:error.message
+        }); 
+   } 
+
+});
 
 
 

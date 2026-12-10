@@ -184,7 +184,20 @@ router.delete("/", async(req, res)=>{
 });
 
 
-router.delete
+router.delete("/", async(req, res)=>{
+   try {
+        const clear = await Users.deleteMany({});
+        res.status(200).json({
+            msg:"All user deleted successfully",
+            deletedCount:clear.deletedCount
+        });
+    } 
+   catch (error) {
+        res.status(500).json({
+            msg:error.message
+        })   
+   }
+});
 
 
     module.exports={

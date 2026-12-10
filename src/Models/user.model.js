@@ -12,6 +12,7 @@ const userSchema = new mongoose.Schema({
 
     userName:{
         type:String,
+        unique:true,
         minLength:5,
         maxLength:20,
         require:true,
@@ -20,6 +21,7 @@ const userSchema = new mongoose.Schema({
 
     emailId:{
         type:String,
+        unique:true,
         validate:{
             msg:"{VALUE} is not a valid EmailId",
             validator:(info)=>{

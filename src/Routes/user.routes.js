@@ -1,20 +1,28 @@
 const express = require("express");
 const router = express.Router();
 const {Users} = require("../Models/user.model");
+const bcrypt = require("bcrypt");
 
 
 router.post("/create", async(req, res)=> {
     try {
        const {name, userName, emailId, password} = req.body;
+
+       
+       if(!name || !userName || !emailId || !password )
+        return res.status(404).json({msg:"All fields are compulsory"});
+
+       const hashedPassword = await bcrypt.hash(password,10)
+
+       //console.log(password, hashedPassword)
+
        const user = await Users.create({
         name,
         userName,
         emailId,
-        password
+        password : hashedPassword
        })
 
-       if(!name || !userName || !emailId || !password )
-        return res.status(404).json({msg:"All fields are compulsory"});
 
 
        res.status(201).json({

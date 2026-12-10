@@ -32,7 +32,8 @@ router.get("/fetch", async(req, res)=>{
             users
          })
         
-    } catch (error) {
+    } 
+    catch (error) {
         res.status(500).json({
             msg:error.message
         })
@@ -46,9 +47,9 @@ router.get("/:id", async(req, res)=>{
         const userdata = await Users.findById(id);
         res.status(200).json({
             userData
-        })
-        
-    } catch (error) {
+        })    
+    } 
+    catch (error) {
         res.status(200).json({
             msg:error.message
         })
@@ -66,7 +67,7 @@ router.get("/", async(req, res)=>{
     if(emailId) filter.emailId = emailId;
 
     const userData = await Users.find(filter);
-    res.status(200)json({
+    res.status(200).json({
         userData
     })
     

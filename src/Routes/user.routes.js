@@ -20,10 +20,41 @@ router.post("/create", async(req, res)=> {
     catch (error) {
         res.status(400).json({
             msg:error.message
-        })
-        
+        })    
     }
-})
+});
+
+
+router.get("/fetch", async(req, res)=>{
+    try {
+        const users = await Users.find();
+         res.status(200).json({
+            users
+         })
+        
+    } catch (error) {
+        res.status(500).json({
+            msg:error.message
+        })
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     module.exports={
     UserRouter:router

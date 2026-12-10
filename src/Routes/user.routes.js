@@ -95,7 +95,6 @@ router.get("/", async(req, res)=>{
 
 router.put("/update/:id", async(req, res)=>{
    try {
-    
     const {id} = req.params;
     const {name, userName, emailId, password} = req.body;
 
